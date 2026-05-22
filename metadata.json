@@ -1,0 +1,6 @@
+{
+  "name": "BAML Treasury Risk Dashboard",
+  "description": "Professional CFO-level Treasury Risk Dashboard for Bharat Aluminium & Metals Ltd (BAML), featuring live market data, EBITDA stress simulators, and hedge tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

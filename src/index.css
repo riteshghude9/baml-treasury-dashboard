@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Barlow Condensed", sans-serif;
+
+  --color-ey-yellow: #FFE600;
+  --color-ey-yellow-dark: #F0D800;
+  --color-ey-charcoal: #2E2E38;
+  --color-ey-charcoal-light: #3D3D4A;
+  --color-ey-white: #FFFFFF;
+  --color-ey-light-gray: #D0D0CE;
+  --color-ey-mid-gray: #9E9E9E;
+  --color-ey-silver: #E8E8E8;
+  --color-ey-success: #168736;
+  --color-ey-danger: #B9251C;
+  --color-ey-warning: #FF6D00;
+  --color-ey-info: #006EAE;
+}
+
+.stress-active {
+  background-color: #352a2a !important;
+  transition: background-color 0.5s ease;
+}
+
+.stress-active .ey-alert-ribbon {
+  @apply bg-ey-danger text-white animate-pulse;
+}
+
+/* Tooltips */
+.tooltip-container {
+  @apply relative cursor-help;
+}
+
+.tooltip-text {
+  @apply absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-ey-charcoal border border-ey-yellow/30 text-[9px] text-ey-light-gray rounded-sm opacity-0 invisible transition-all z-[100];
+}
+
+.tooltip-container:hover .tooltip-text {
+  @apply opacity-100 visible;
+}
+
+/* Governance Pyramid */
+.pyramid-container {
+  @apply flex flex-col items-center gap-1 w-full max-w-[300px] mx-auto;
+}
+
+.pyramid-tier {
+  @apply border border-ey-yellow/20 flex items-center justify-center text-center p-2 transition-all hover:border-ey-yellow hover:bg-white/5;
+}
+
+/* FX Waterfall */
+.fx-waterfall-bar {
+  @apply h-8 flex rounded-sm overflow-hidden border border-white/10;
+}
+
+@media print {
+  .no-print, 
+  header [type="range"],
+  .fixed,
+  button {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .ey-card {
+    border: 1px solid #ccc !important;
+    background: white !important;
+    page-break-inside: avoid;
+  }
+
+  .ey-header, .ey-number, .text-ey-yellow {
+    color: #1a1a24 !important;
+  }
+}
+
+body {
+  @apply bg-ey-charcoal text-white font-sans;
+}
+
+.ey-card {
+  @apply bg-ey-charcoal-light border border-white/15 rounded-sm p-4;
+}
+
+.ey-header {
+  @apply font-display uppercase tracking-[2px] text-ey-yellow;
+}
+
+.ey-number {
+  @apply font-mono text-ey-yellow font-semibold;
+}
